@@ -1,69 +1,54 @@
 # Display flyout of pushpin
 
-Flyout is a simple panel that display information over a map usually when associated [MapIcon](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapIcon-class) is tapped.
+A Flyout is a simple panel that displays information over a map, often when an associated
+[MapIcon](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapIcon-class) is tapped.
 
 ## Examples
 
 ### Assigning flyout to pushpin
 
-The following example shows how to set flyout of pushpin with title.
+The following example shows how to set the flyout of a pushpin with a title.
+
+**Java**
+
+>```java
+> MapFlyout flyout = new MapFlyout();
+> flyout.setTitle("Test");
+> flyout.setDescription("Sample description");
+> icon.setFlyout(flyout);
+>```
 
 **Swift**
 
-> ``` swift
-> let center = self.mapView.mapCenter
+>```swift
 > let flyout = MSMapFlyout()
-> flyout.frame = CGRect(x: 0, y: 0, width: 100, height: 50)
-> flyout.backgroundColor = UIColor.blue
-> let text = UILabel(frame: flyout.bounds)
-> text.text = "Test"
-> text.textAlignment = .center
-> text.textColor = UIColor.white
-> flyout.addSubview(text)
-> let icon = MSMapIcon()
-> icon.image = MSMapImage(uiImage:UIImage(named: "pushpin")!)
-> icon.location = MSGeolocation(latitude: center.latitude, longitude: center.longitude, altitude: 0, altitudeReferenceSystem: .surface)
-> icon.normalizedAnchorPoint = CGPoint(x:0.5, y:1.0)
-> mElementLayer.elements.add(icon)
+> flyout.title = "Test"
+> flyout.description = "Sample description"
 > icon.flyout = flyout
-> ```
+>```
 
 **Objective-C**
 
-> ``` objectivec
-> MSGeolocation *center = self.mapView.mapCenter;
+>```objectivec
 > MSMapFlyout *flyout = [MSMapFlyout flyout];
-> flyout.frame = CGRectMake(0, 0, 100, 50);
-> flyout.backgroundColor = [UIColor blueColor];
-> UILabel *text = [[UILabel alloc] initWithFrame:flyout.bounds];
-> text.text = @"Test";
-> text.textAlignment = NSTextAlignmentCenter;
-> text.textColor = [UIColor whiteColor];
-> [flyout addSubview:text];
-> MSMapIcon *icon = [MSMapIcon icon];
-> icon.image = [MSMapImage imageWithUIImage:[UIImage imageNamed:@"pushpin"]];
-> icon.location = [MSGeolocation geolocationWithLatitude:center.latitude
->                                              longitude:center.longitude
->                                               altitude:0
->                                altitudeReferenceSystem:MSMapAltitudeReferenceSystemSurface];
-> icon.normalizedAnchorPoint = CGPointMake(0.5f, 1.0f);
-> [mElementLayer.elements addMapElement:icon];
+> flyout.title = @"Test";
+> flyout.description = @"Sample description";
 > icon.flyout = flyout;
-> ```
+>```
 
 ### Hide and show flyout
 
-The following example show how to hide and show flyout manually when a pushpin is tapped.
+The following example shows how to hide and show the flyout manually when a pushpin is tapped.
 
 **Swift**
 
-> ``` swift
-> mapView.addUserDidTapHandler { (point:CGPoint) -> Bool in
+>```swift
+> mapView.addUserDidTapHandler { (point:CGPoint, location:MSGeopoint?) -> Bool in
 >    let tappedElements = self.mapView.findMapElements(atOffset: point)
 >     if tappedElements.isEmpty {
 >         for element in self.pinLayer.elements {
 >             let icon = element as? MSMapIcon
->             icon?.isFlyoutVisible = false
+>             icon?.flyout.hide()
 >         }
 >         return false
 >     }
@@ -73,13 +58,13 @@ The following example show how to hide and show flyout manually when a pushpin i
 >     if mapIcon == nil {
 >         for element in self.pinLayer.elements {
 >             let icon = element as? MSMapIcon
->             icon?.isFlyoutVisible = false
+>             icon?.flyout.hide()
 >         }
 >         return false
 >     }
 >
 >     if mapIcon!.flyout != nil {
->        mapIcon!.isFlyoutVisible = true
+>        mapIcon!.flyout.show()
 >    }
 >
 >    return true

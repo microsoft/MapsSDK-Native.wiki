@@ -1,25 +1,28 @@
 # Drawing with Polylines and Polygons
 
-Frequently, you want to add a simple annotation to the map, which [MapIcons](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapIcon-class) are well suited for. Sometimes you will want to highlight a geographic region, or draw additional paths between points on the map. To do this, you will want to use [MapPolygon](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolygon-class) and [MapPolyline](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolyline-class) classes, respectively.
+Frequently, you want to add a simple annotation to the map, which [MapIcons](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapIcon-class)
+are well suited for. Sometimes you will want to highlight a geographic region, or draw additional paths between points on the map. To do
+this, you will want to use [MapPolygon](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolygon-class) and
+[MapPolyline](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolyline-class) classes, respectively.
 
 ## Examples
 
 ### Adding a line
 
-Display a line by using the [MapPolyline](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolyline-class). The following example shows how to add a dashed black line on an map.
+Display a line by using the [MapPolyline](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolyline-class).
+The following example shows how to add a dashed black line on a map.
 
 **Swift**
 
-> ``` swift
+>```swift
 > func drawLineOnMap() {
->     let centerLatitude = mapView.mapCenter.latitude;
->     let centerLongitude = mapView.mapCenter.longitude;
+>     let center = self.mapView.mapCenter.position
+>
+>     let geopath = MSGeopath(positions:
+>         [MSGeoposition(latitude: center.latitude-0.0005, longitude: center.longitude-0.001),
+>          MSGeoposition(latitude: center.latitude+0.0005, longitude: center.longitude+0.001)])
 >
 >     let mapPolyline = MSMapPolyline()
->     let geopath = MSGeopath()
->     geopath.add(MSGeolocation(latitude: centerLatitude-0.0005, longitude: centerLongitude-0.001))
->     geopath.add(MSGeolocation(latitude: centerLatitude+0.0005, longitude: centerLongitude+0.001))
->
 >     mapPolyline.path = geopath
 >     mapPolyline.strokeColor = UIColor.black
 >     mapPolyline.strokeWidth = 3
@@ -31,22 +34,21 @@ Display a line by using the [MapPolyline](https://docs.microsoft.com/bingmaps/sd
 >     linesLayer.elements.add(mapPolyline)
 >     mapView.layers.add(linesLayer);
 > }
-> ```
+>```
 
 **Objective-C**
 
->``` objectivec
+>```objectivec
 > - (void) drawLineOnMap
 > {
->     MSGeolocation *center = self.mapView.mapCenter;
->     double centerLatitude = center.latitude;
->     double centerLongitude = center.longitude;
+>     MSGeoposition *center = self.mapView.mapCenter.position;
+>
+>     NSMutableArray<MSGeoposition*>* positions;
+>     [positions addObject:[MSGeoposition geopositionWithLatitude: center.latitude-0.0005 longitude: center.longitude-0.001]];
+>     [positions addObject:[MSGeoposition geopositionWithLatitude: center.latitude+0.0005 longitude: center.longitude+0.001]];
+>     MSGeopath *geopath = [MSGeopath geopathWithPositions:positions];
 >
 >     MSMapPolyline* mapPolyline = [MSMapPolyline polyline];
->     MSGeopath *geopath = [MSGeopath geopath];
->     [geopath addLocation:[MSGeolocation locationWithLatitude: centerLatitude-0.0005 longitude: centerLongitude-0.001]];
->     [geopath addLocation:[MSGeolocation locationWithLatitude: centerLatitude+0.0005 longitude: centerLongitude+0.001]];
->
 >     mapPolyline.path = geopath;
 >     mapPolyline.strokeColor = [UIColor blackColor];
 >     mapPolyline.strokeWidth = 3;
@@ -58,26 +60,26 @@ Display a line by using the [MapPolyline](https://docs.microsoft.com/bingmaps/sd
 >     [[linesLayer elements] addMapElement:mapPolyline];
 >     [[self.mapView layers] addMapLayer: linesLayer];
 > }
-> ```
+>```
 
 ### Adding a shape
 
-Display a multi-point shape on a map by using the [MapPolygon](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolygon-class). The following exampe show how to add a red box with blue outline on a map.
+Display a multi-point shape on a map by using the [MapPolygon](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapPolygon-class).
+The following exampe shows how to add a red box with blue outline on a map.
 
 **Swift**
 
-> ``` swift
+>```swift
 > func highlightArea() {
->     let centerLatitude = mapView.mapCenter.latitude;
->     let centerLongitude = mapView.mapCenter.longitude;
+>     let center = self.mapView.mapCenter.position
+>
+>     let geopath = MSGeopath(positions:
+>         [MSGeoposition(latitude: center.latitude+0.0005, longitude: center.longitude-0.001),
+>          MSGeoposition(latitude: center.latitude-0.0005, longitude: center.longitude-0.001),
+>          MSGeoposition(latitude: center.latitude-0.0005, longitude: center.longitude+0.001)])
 >
 >     let mapPolygon = MSMapPolygon()
->     let geopath = MSGeopath()
->     geopath.add(MSGeolocation(latitude: centerLatitude+0.0005, longitude: centerLongitude-0.001))
->     geopath.add(MSGeolocation(latitude: centerLatitude-0.0005, longitude: centerLongitude-0.001))
->     geopath.add(MSGeolocation(latitude: centerLatitude-0.0005, longitude: centerLongitude+0.001))
->
->     mapPolygon.path = geopath
+>     mapPolygon.paths = [geopath]
 >     mapPolygon.zIndex = 1
 >     mapPolygon.fillColor = UIColor.red
 >     mapPolygon.strokeColor = UIColor.blue
@@ -89,25 +91,24 @@ Display a multi-point shape on a map by using the [MapPolygon](https://docs.micr
 >     highlightsLayer.elements.add(mapPolygon)
 >     mapView.layers.add(highlightsLayer)
 > }
-> ```
+>```
 
 **Objective-C**
 
->``` objectivec
+>```objectivec
 > - (void) highlightArea
 > {
->     MSGeolocation *center = self.mapView.mapCenter;
->     double centerLatitude = center.latitude;
->     double centerLongitude = center.longitude;
+>     MSGeoposition *center = self.mapView.mapCenter.position;
+>
+>     NSMutableArray<MSGeoposition*>* positions;
+>     [positions addObject:[MSGeoposition geopositionWithLatitude: center.latitude+0.0005 longitude: center.longitude-0.001]];
+>     [positions addObject:[MSGeoposition geopositionWithLatitude: center.latitude-0.0005 longitude: center.longitude-0.001]];
+>     [positions addObject:[MSGeoposition geopositionWithLatitude: center.latitude-0.0005 longitude: center.longitude+0.001]];
+>     [positions addObject:[MSGeoposition geopositionWithLatitude: center.latitude+0.0005 longitude: center.longitude+0.001]];
+>     MSGeopath *geopath = [MSGeopath geopathWithPositions:positions];
 >
 >     MSMapPolygon* mapPolygon = [MSMapPolygon polygon];
->     MSGeopath *geopath = [MSGeopath geopath];
->     [geopath addLocation:[MSGeolocation locationWithLatitude: centerLatitude+0.0005 longitude: centerLongitude-0.001]];
->     [geopath addLocation:[MSGeolocation locationWithLatitude: centerLatitude-0.0005 longitude: centerLongitude-0.001]];
->     [geopath addLocation:[MSGeolocation locationWithLatitude: centerLatitude-0.0005 longitude: centerLongitude+0.001]];
->     [geopath addLocation:[MSGeolocation locationWithLatitude: centerLatitude+0.0005 longitude: centerLongitude+0.001]];
->
->     mapPolygon.path = geopath;
+>     mapPolygon.paths = [NSArray arrayWithObject:geopath];
 >     mapPolygon.zIndex = 1;
 >     mapPolygon.fillColor = [UIColor redColor];
 >     mapPolygon.strokeColor = [UIColor blueColor];

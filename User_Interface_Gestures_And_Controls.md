@@ -1,6 +1,6 @@
 # User Interface Gestures and Controls
 
-The native map controls can show a toolbar with controls that the user can use to navigate the map. These controls are compass, zoom, tilt and location.
+By default, the map shows a toolbar with controls that the user can use to navigate the map. These controls are compass, zoom and tilt.
 
 ![User Interface Controls](Content/User_Interface_Controls.png)
 
@@ -14,30 +14,24 @@ In some scenarios, it may be desirable to enable / disable these controls and/or
 
 **Android**
 
->``` java
+>```java
 > MapUserInterfaceOptions uiOptions = mMap.getUserInterfaceOptions();
-> // disable zoom control
-> uiOptions.setZoomControlsEnabled(false);
-> // disable zoom gesture
-> uiOptions.setZoomGesturesEnabled(false);
+> uiOptions.setZoomButtonsVisible(false);
+> uiOptions.setZoomGestureEnabled(false);
 >```
 
 **Swift**
 
->``` swift
+>```swift
 > let uiOptions = self.mapView.userInterfaceOptions
-> // disable zoom control
-> uiOptions.isZoomButtonsVisible  = false
-> // disable zoom gesture
-> uiOptions.isZoomEnabled = false
+> uiOptions.zoomButtonsVisible = false
+> uiOptions.zoomGestureEnabled = false
 >```
 
 **Objective-C**
 
->``` objectivec
-> MSMapUserInterfaceOptions *uiOptions = [self.mapView userInterfaceOptions];
-> // disable zoom control
-> [uiOptions setIsZoomControlVisible:NO]
-> // disable zoom gesture
-> [uiOptions setIsZoomEnabled:NO]
+>```objectivec
+> MSMapUserInterfaceOptions *uiOptions = self.mapView.userInterfaceOptions;
+> uiOptions.zoomButtonsVisible = NO;
+> uiOptions.zoomGestureEnabled = NO;
 >```

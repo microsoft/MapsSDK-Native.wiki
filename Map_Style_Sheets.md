@@ -9,7 +9,7 @@ create and combine multiple style sheets, where later sheets override settings s
 ## Default Map Style Sheets
 
 The pre-built Style Sheets establish the fundamental mode that a map view will render in.
-Available options are specified on [MapStyleSheets](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapStyleSheets-class):
+Available options are specified in [MapStyleSheets](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapStyleSheets-class):
 
 | Style Sheet                 | Description |
 | ----------------------------| ----------- |
@@ -32,7 +32,7 @@ The style sheet JSON can also be created interactively using the [Map Style Shee
 
 # Changing the appearance of the map
 
-See some examples for [How to change the appearance of the map](Change_map_appearance)
+See some examples for [How to change the appearance of the map](Change_map_appearance).
 
 _See also_:
 * [MapStyleSheet](https://docs.microsoft.com/bingmaps/sdk-native/map-control-api/MapStyleSheet-class)

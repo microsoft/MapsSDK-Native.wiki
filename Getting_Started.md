@@ -14,8 +14,10 @@ worldwide 3D elevation data (via our DEM).
 The controls share much in common with the Map Control in Windows 10, so many of the concepts from the Windows 10 control apply as well.
 
 ## Prerequisites
-Note that you must obtain a **Bing Maps Key** in order to use the Bing Maps SDK. The Bing Maps Key will need to be specified through the API in order to use the Bing Maps native control and to make API requests to Bing Maps services.
-Visit the [Bing Maps Dev Center Help page](https://docs.microsoft.com/bingmaps/getting-started/bing-maps-dev-center-help/getting-a-bing-maps-key) for detailed steps on obtaining one.
+Note that you must obtain a **Bing Maps Key** in order to use the Bing Maps SDK. The Bing Maps Key will need to be specified through the
+API in order to use the Bing Maps native control and to make API requests to Bing Maps services.
+Visit the [Bing Maps Dev Center Help page](https://docs.microsoft.com/bingmaps/getting-started/bing-maps-dev-center-help/getting-a-bing-maps-key)
+for detailed steps on obtaining one.
 
 ## Sample Applications
 
